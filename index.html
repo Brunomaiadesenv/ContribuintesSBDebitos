@@ -114,8 +114,6 @@ ul.tips{margin:6px 0;padding-left:18px}ul.tips li{margin:4px 0}
   <button class="nav" data-p="top"><span class="ic">★</span>TOP contribuintes</button>
   <button class="nav" data-p="mod"><span class="ic">☰</span>Módulos</button>
   <button class="nav" data-p="per"><span class="ic">◷</span>Período e antiguidade</button>
-  <button class="nav" data-p="cons"><span class="ic">⚖</span>Consultoria tributária</button>
-  <button class="nav" data-p="cen"><span class="ic">⚙</span>Cenários</button>
   <button class="nav" data-p="ctb"><span class="ic">⌕</span>Contribuintes e CSV</button>
   <div class="foot">Débitos em aberto no sistema de origem, exceto lançamentos enviados para Dívida Ativa.<br><br><span id="footInfo"></span></div>
 </aside>
@@ -185,56 +183,6 @@ ul.tips{margin:6px 0;padding-left:18px}ul.tips li{margin:4px 0}
       <div class="card"><h3>Últimos 36 meses (saldo por competência)</h3><div class="cb"><canvas id="cMonth"></canvas></div></div>
       <div class="card"><h3>Saldo por ano e antiguidade</h3><div class="hint" style="display:flex;gap:10px;align-items:center"><button class="btn sm" id="yCsv">Exportar CSV</button></div><div class="tw" style="max-height:290px"><table id="tYear"></table></div></div>
     </div>
-  </section>
-
-  <section class="page" id="p-cons">
-    <div class="diag" id="diag"></div>
-    <div class="grid c2">
-      <div class="card"><h3>Curva ABC da carteira</h3><div class="hint">Participação acumulada do saldo conforme o nº de contribuintes (maiores primeiro).</div><div class="cb"><canvas id="cAbc"></canvas></div><div id="abcT" class="small" style="margin-top:6px"></div></div>
-      <div class="card"><h3>Prescrição: saldo por faixa de idade</h3><div class="hint">Prazo prescricional de referência: <input type="number" id="cPres" value="5" min="1" max="20" style="width:70px"> anos (ajuste conforme a legislação). Idade medida pelo vencimento mais antigo (layout reduzido: estimada pela competência).</div><div class="cb"><canvas id="cPresc"></canvas></div></div>
-    </div>
-    <div class="card" style="margin-top:14px"><h3 id="wlTitle">Lista de trabalho</h3><div class="hint" id="wlHint">Selecione um diagnóstico acima.</div>
-      <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap"><span id="wlParam"></span><button class="btn sm pri" id="wlCsv">Exportar CSV</button><span class="small" id="wlCount"></span></div>
-      <div class="tw"><table id="tWl"></table></div><div class="pager" id="pgWl"></div></div>
-  </section>
-
-  <section class="page" id="p-cen">
-    <div class="card" style="margin-bottom:14px"><h3>Simulador de cenários</h3><div class="hint">Os cenários partem do saldo atual (conforme os filtros acima). As taxas de recuperação, encargos e adesão são <b>premissas ilustrativas editáveis</b>, não constam na planilha. Ajuste conforme a realidade do município.</div>
-      <div class="alert" style="margin:8px 0"><div>Os cenários seguem os filtros acima. Por padrão a base <b>exclui competências anteriores a jul/1994</b> (valores de moeda antiga); se incluí-las, a projeção fica inflada. Considere também excluir lançamentos atípicos.</div></div><div class="presets"><button class="btn sm" data-pr="c">Conservador</button><button class="btn sm on" data-pr="b">Base</button><button class="btn sm" data-pr="o">Otimista</button></div></div>
-    <div class="grid c2">
-      <div class="card"><h3>1. Recuperação esperada por antiguidade</h3>
-        <div id="sl1"></div>
-        <div class="slider"><label>Contribuintes de cobrança direta (maiores saldos)</label><output id="oN1"></output><input type="range" id="sN1" min="0" max="200" step="5" value="20"></div>
-        <div class="slider"><label>Taxa de recuperação da cobrança direta</label><output id="oT1"></output><input type="range" id="sT1" min="0" max="100" step="5" value="60"></div>
-        <div class="slider"><label>Meta de arrecadação (R$)</label><output id="oM1"></output><input type="number" id="sM1" value="10000000" step="1000000" style="grid-column:1/3;width:100%"></div>
-        <div class="res" id="r1"></div></div>
-      <div class="card"><h3>Saldo × recuperação esperada</h3><div class="cb"><canvas id="cS1"></canvas></div></div>
-    </div>
-    <div class="grid c2" style="margin-top:14px">
-      <div class="card"><h3>2. Programa de regularização (parcelamento com desconto)</h3>
-        <div class="small" style="margin-bottom:4px">A extração traz encargos calculados em menos de 0,1% dos lançamentos; por isso os encargos abaixo são <b>estimados</b> pelas premissas, sobre o principal e o atraso real.</div><div class="slider"><label>Multa de mora estimada</label><output id="oMu"></output><input type="range" id="sMu" min="0" max="20" step="1" value="2"></div><div class="slider"><label>Juros estimados ao mês</label><output id="oJu"></output><input type="range" id="sJu" min="0" max="3" step="0.1" value="1"></div><div class="slider"><label>Teto de encargos sobre o principal</label><output id="oTe"></output><input type="range" id="sTe" min="0" max="300" step="10" value="100"></div>
-        <div class="slider"><label>Desconto concedido sobre os encargos</label><output id="oD2"></output><input type="range" id="sD2" min="0" max="100" step="5" value="80"></div>
-        <div id="sl2"></div>
-        <div class="res" id="r2"></div></div>
-      <div class="card"><h3>Cobrança tradicional × programa</h3><div class="hint">Arrecadação esperada por antiguidade.</div><div class="cb"><canvas id="cS2"></canvas></div></div>
-    </div>
-    <div class="grid c2" style="margin-top:14px">
-      <div class="card"><h3>3. Prescrição e saneamento da carteira</h3>
-        <div class="slider"><label>Prazo prescricional considerado</label><output id="oP3"></output><input type="range" id="sP3" min="3" max="10" step="1" value="5"></div>
-        <div class="slider"><label>Percentual do valor antigo efetivamente baixado</label><output id="oB3"></output><input type="range" id="sB3" min="0" max="100" step="5" value="100"></div>
-        <div class="res" id="r3"></div>
-        <div class="small">Idade medida pelo vencimento. A prescrição depende de vencimento, constituição e causas interruptivas: valide caso a caso.</div></div>
-      <div class="card"><h3>Saldo exigível × antigo (acumulado por ano)</h3><div class="cb"><canvas id="cS3"></canvas></div></div>
-    </div>
-    <div class="grid c2" style="margin-top:14px">
-      <div class="card"><h3>4. Cobrança dirigida: foco nos maiores devedores</h3>
-        <div class="slider"><label>Contribuintes trabalhados</label><output id="oN4"></output><input type="range" id="sN4" min="5" max="2000" step="5" value="100"></div>
-        <div class="slider"><label>Custo médio de cobrança por contribuinte (R$)</label><output id="oC4"></output><input type="range" id="sC4" min="0" max="5000" step="50" value="500"></div>
-        <div class="slider"><label>Taxa de recuperação sobre o saldo trabalhado</label><output id="oQ4"></output><input type="range" id="sQ4" min="0" max="100" step="5" value="35"></div>
-        <div class="res" id="r4"></div></div>
-      <div class="card"><h3>Cobertura do saldo × nº de contribuintes</h3><div class="cb"><canvas id="cS4"></canvas></div></div>
-    </div>
-    <div style="margin-top:12px"><button class="btn pri" id="cenCsv">Exportar resultados dos cenários (CSV)</button></div>
   </section>
 
   <section class="page" id="p-ctb">
@@ -403,13 +351,13 @@ const tagH=a=>`<span class="pill ${a[1]}">${a[0]}</span>`;
 const nameCell=c=>`<b>${esc(DATA.nome[c])}</b><br><span class="small">${fdoc(DATA.doc[c])||'sem documento'} · cód. ${DATA.cod[c]}</span>`;
 
 /* ---- páginas ---- */
-const PAGES={geral:'Visão geral',top:'TOP contribuintes',mod:'Módulos',per:'Período e antiguidade',cons:'Consultoria tributária',cen:'Cenários',ctb:'Contribuintes e CSV'};
+const PAGES={geral:'Visão geral',top:'TOP contribuintes',mod:'Módulos',per:'Período e antiguidade',ctb:'Contribuintes e CSV'};
 function render(){
   compute();
   document.getElementById('pgTitle').textContent=PAGES[S.page];
   document.getElementById('pgSub').textContent=`${f0(A.n)} lançamentos · ${f0(A.cn)} contribuintes · saldo ${BRL(A.tot)}`;
   renderActive();
-  ({geral:rGeral,top:rTop,mod:rMod,per:rPer,cons:rCons,cen:rCen,ctb:rCtb})[S.page]();
+  ({geral:rGeral,top:rTop,mod:rMod,per:rPer,ctb:rCtb})[S.page]();
 }
 function renderActive(){const t=[];
   if(S.from>MINC||S.to<MAXC)t.push(`${S.pby==='v'?'Vencimento':'Competência'} ${cLab(S.from)} a ${cLab(S.to)}`);
@@ -437,10 +385,9 @@ function rGeral(){
    kpi('Encargos calculados',brs(A.encT),A.tot?pc(A.encT/A.tot,2)+' do saldo (juros/multa na extração)':'—');
   // alerta de atípicos (base inteira)
   let n=0,s=0,pn=0,ps=0;for(let i=0;i<N;i++){if(SAL[i]>S.th){n++;s+=SAL[i]}if(COMP[i]>0&&COMP[i]<199407){pn++;ps+=SAL[i]}}
-  document.getElementById('alGeral').innerHTML=`<div><b>Atenção (qualidade dos valores):</b> ${f0(pn)} lançamentos com competência anterior a jul/1994 somam <b>${brs(ps)}</b> (${pc(ps/TOT_ALL,0)} do saldo da base), em valores nominais provavelmente de moeda anterior ao Real, não comparáveis. ${f0(n)} lançamentos acima de ${brs(S.th)} somam ${brs(s)}. Valide antes de cobrar.</div><div><button class="btn sm" id="alReal">${S.exReal?'Incluir moeda antiga':'Excluir moeda antiga'}</button> <button class="btn sm" id="alOut">${S.out?'Incluir atípicos':'Excluir atípicos'}</button> <button class="btn sm" id="alList">Ver atípicos</button></div>`;
+  document.getElementById('alGeral').innerHTML=`<div><b>Atenção (qualidade dos valores):</b> ${f0(pn)} lançamentos com competência anterior a jul/1994 somam <b>${brs(ps)}</b> (${pc(ps/TOT_ALL,0)} do saldo da base), em valores nominais provavelmente de moeda anterior ao Real, não comparáveis. ${f0(n)} lançamentos acima de ${brs(S.th)} somam ${brs(s)}. Valide antes de cobrar.</div><div><button class="btn sm" id="alReal">${S.exReal?'Incluir moeda antiga':'Excluir moeda antiga'}</button> <button class="btn sm" id="alOut">${S.out?'Incluir atípicos':'Excluir atípicos'}</button></div>`;
   document.getElementById('alReal').onclick=()=>{S.exReal=!S.exReal;document.getElementById('fReal').checked=S.exReal;render()};
   document.getElementById('alOut').onclick=()=>{S.out=!S.out;document.getElementById('fOut').checked=S.out;render()};
-  document.getElementById('alList').onclick=()=>{S.wl='atip';go('cons')};
   const yrs=A.byYear.map((y,i)=>i<NY?(Y0+i):'inv.');
   mk('cYear',{type:'bar',data:{labels:yrs,datasets:[{data:A.byYear.map(y=>y.sal),backgroundColor:cv('--g1'),borderRadius:3}]},options:opts({plugins:{tooltip:tip(c=>BRL(c.parsed.y)+' · '+f0(A.byYear[c.dataIndex].n)+' lançamentos')}})});
   mk('cBk',{type:'bar',data:{labels:BKN,datasets:[{data:A.byBk.map(b=>b.sal),backgroundColor:[cv('--s1'),cv('--s2'),cv('--s3'),cv('--s4'),cv('--g2'),cv('--ink-3')],borderRadius:4}]},
@@ -490,130 +437,6 @@ function rPer(){
   const rows=A.byYear.map((_,i)=>i).filter(i=>A.byYear[i].n>0);
   const cols=[{k:'y',h:'Ano',v:i=>i,f:i=>i<NY?Y0+i:'inválida'},{k:'s',h:'Saldo',v:i=>A.byYear[i].sal,f:i=>BRL(A.byYear[i].sal),n:1},{k:'n',h:'Lanç.',v:i=>A.byYear[i].n,f:i=>f0(A.byYear[i].n),n:1},{k:'c',h:'Contrib.',v:i=>A.byYear[i].c,f:i=>f0(A.byYear[i].c),n:1}];
   TS.tYear=null;table('tYear',rows,cols,{paged:false,sort:{k:'y',d:-1}});window._yRows=rows;
-}
-/* consultoria */
-const WL={
- atip:{t:'Lançamentos atípicos',h:'Lançamentos individuais acima do limite definido no filtro. Valide antes de cobrar (possível erro de digitação, arbitramento ou multiplicidade de escala).',rows:true},
- baixo:{t:'Contribuintes de baixo valor',h:'Saldo total do contribuinte abaixo do limite informado. A cobrança pode custar mais do que arrecada; avalie dispensa conforme a legislação municipal.',p:{k:'lim',l:'Saldo menor que (R$)',v:100}},
- presc:{t:'Créditos com risco de prescrição',h:'Contribuintes com saldo vencido há mais tempo que o prazo prescricional informado. Idade pelo vencimento mais antigo do lançamento.',p:{k:'anos',l:'Prazo (anos)',v:5}},
- recorr:{t:'Devedores recorrentes',h:'Contribuintes com débitos em muitos anos de competência distintos.',p:{k:'anos',l:'Mínimo de anos com débito',v:8}},
- multi:{t:'Contribuintes multimódulo',h:'Débitos em vários módulos: candidatos à negociação global com um único interlocutor.',p:{k:'mods',l:'Mínimo de módulos',v:3}},
- semdoc:{t:'Cadastro sem documento (CNPJ/CPF)',h:'Contribuintes sem documento válido no cadastro, o que dificulta cobrança, protesto e inscrição.'},
- inval:{t:'Competências inválidas',h:'Lançamentos com competência fora do padrão AAAAMM.',rows:true},
- semct:{t:'Contribuintes sem contato',h:'Sem e-mail e sem telefone válidos no cadastro: é preciso localizar o contribuinte antes de notificar.',p:{k:'lim',l:'Saldo mínimo (R$)',v:1000}},
- preal:{t:'Competências anteriores a jul/1994',h:'Lançamentos com competência anterior ao Plano Real; valores nominais de moeda antiga, não comparáveis com valores atuais. Avaliar saneamento.',rows:true},
- pago:{t:'Lançamentos com pagamento parcial registrado',h:'Há valor pago registrado, mas o saldo estimado não o abate: possível superavaliação do saldo. Validar com a origem.',rows:true},
- quente:{t:'Oportunidade: alto valor e recente',h:'Saldo relevante concentrado nos últimos 36 meses: maior probabilidade de recuperação.',p:{k:'lim',l:'Saldo mínimo (R$)',v:10000}}
-};
-const WP={};Object.keys(WL).forEach(k=>{if(WL[k].p)WP[k]=WL[k].p.v});
-function wlData(k){
-  const R=Array.from(A.rank);
-  if(k==='atip'){const r=[];for(let i=0;i<N;i++)if(SAL[i]>S.th&&A.mask[i]===0?false:SAL[i]>S.th&&A.mask[i])r.push(i);return r.sort((a,b)=>SAL[b]-SAL[a])}
-  if(k==='preal'){const r=[];for(let i=0;i<N;i++)if(COMP[i]>0&&COMP[i]<199407)r.push(i);return r.sort((a,b)=>SAL[b]-SAL[a])}
-  if(k==='pago'){const r=[];for(let i=0;i<N;i++)if(A.mask[i]&&PAGO[i]>0)r.push(i);return r.sort((a,b)=>PAGO[b]-PAGO[a])}
-  if(k==='semct')return R.filter(c=>CT[c]===0&&A.cSal[c]>=WP.semct);
-  if(k==='inval'){const r=[];for(let i=0;i<N;i++)if(COMP[i]===0&&A.mask[i])r.push(i);return r}
-  if(k==='baixo')return R.filter(c=>A.cSal[c]<WP.baixo).reverse();
-  if(k==='presc')return R.filter(c=>{let s=0;for(let i=RS[c];i<RS[c+1];i++)if(A.mask[i]&&AGE[i]>WP.presc*12)s+=SAL[i];return s>0});
-  if(k==='recorr')return R.filter(c=>A.cYc[c]>=WP.recorr);
-  if(k==='multi')return R.filter(c=>A.cMC[c]>=WP.multi);
-  if(k==='semdoc')return R.filter(c=>!DATA.doc[c]);
-  if(k==='quente')return R.filter(c=>A.cSal[c]>=WP.quente&&cAge(c)<=36);
-  return [];
-}
-function wlCounts(){
-  const o={};const k0=['baixo','presc','recorr','multi','semdoc','quente'];
-  let na=0,sa=0,ni=0,si=0;for(let i=0;i<N;i++){if(!A.mask[i])continue;if(SAL[i]>S.th){na++;sa+=SAL[i]}if(COMP[i]===0){ni++;si+=SAL[i]}}
-  o.atip=[na,sa];o.inval=[ni,si];
-  const R=A.rank;let b=[0,0],p=[0,0],r=[0,0],m=[0,0],s=[0,0],q=[0,0];
-  for(let j=0;j<R.length;j++){const c=R[j],v=A.cSal[c];
-    if(v<WP.baixo){b[0]++;b[1]+=v}
-    let ps=0;for(let i=RS[c];i<RS[c+1];i++)if(A.mask[i]&&AGE[i]>WP.presc*12)ps+=SAL[i];if(ps>0){p[0]++;p[1]+=ps}
-    if(A.cYc[c]>=WP.recorr){r[0]++;r[1]+=v}if(A.cMC[c]>=WP.multi){m[0]++;m[1]+=v}if(!DATA.doc[c]){s[0]++;s[1]+=v}if(v>=WP.quente&&cAge(c)<=36){q[0]++;q[1]+=v}}
-  let sc=[0,0];for(const c of R){if(CT[c]===0&&A.cSal[c]>=WP.semct){sc[0]++;sc[1]+=A.cSal[c]}}let pr=[0,0],pg=[0,0];for(let i=0;i<N;i++){if(COMP[i]>0&&COMP[i]<199407){pr[0]++;pr[1]+=SAL[i]}if(A.mask[i]&&PAGO[i]>0){pg[0]++;pg[1]+=PAGO[i]}}
-  Object.assign(o,{baixo:b,presc:p,recorr:r,multi:m,semdoc:s,quente:q,semct:sc,preal:pr,pago:pg});return o}
-function rCons(){
-  const cnt=wlCounts();
-  document.getElementById('diag').innerHTML=Object.keys(WL).map(k=>`<div class="card ${S.wl===k?'on':''}" data-k="${k}"><div class="small">${WL[k].t}</div><div class="v">${f0(cnt[k][0])}</div><div class="small">${brs(cnt[k][1])}${k==='presc'?' (parcela antiga)':''}</div></div>`).join('');
-  document.querySelectorAll('#diag .card').forEach(el=>el.onclick=()=>{S.wl=el.dataset.k;rCons()});
-  // ABC
-  const R=A.rank,step=Math.max(1,Math.floor(R.length/200));const xs=[],ys=[];let cum=0;
-  for(let k=0;k<R.length;k++){cum+=A.cSal[R[k]];if(k%step===0||k===R.length-1){xs.push(k+1);ys.push(A.tot?cum/A.tot*100:0)}}
-  mk('cAbc',{type:'line',data:{labels:xs,datasets:[{label:'% acumulado do saldo',data:ys,borderColor:cv('--g1'),backgroundColor:cv('--g1')+'22',fill:true,pointRadius:0,borderWidth:2}]},
-   options:opts({scales:{x:{ticks:{maxTicksLimit:10},title:{display:true,text:'Nº de contribuintes (maiores primeiro)',color:cv('--ink-2')}},y:{max:100,ticks:{callback:v=>v+'%'}}},plugins:{tooltip:tip(c=>f1(c.parsed.y)+'% do saldo com os '+f0(xs[c.dataIndex])+' maiores')}})});
-  const n95=A.a95,n80=A.a80,cn=A.cn;
-  document.getElementById('abcT').innerHTML=cn?`<b>Classe A</b> (até 80%): ${f0(n80)} contribuintes (${pc(n80/cn)}) · <b>Classe B</b> (80–95%): ${f0(n95-n80)} (${pc((n95-n80)/cn)}) · <b>Classe C</b> (restante): ${f0(cn-n95)} (${pc((cn-n95)/cn)})`:'';
-  // prescrição
-  const P=+document.getElementById('cPres').value||5;const lim=P*12;let ex=0,old=0;const byY=[];
-  const bands=[[0,lim,'Dentro do prazo'],[lim,lim+60,`+0 a 5 anos além do prazo`],[lim+60,1e9,'Mais de 5 anos além do prazo']];const sums=[0,0,0];
-  for(let i=0;i<N;i++)if(A.mask[i]&&AGE[i]>=0){const a=AGE[i];sums[a<=lim?0:a<=lim+60?1:2]+=SAL[i]}
-  mk('cPresc',{type:'bar',data:{labels:bands.map(b=>b[2]),datasets:[{data:sums,backgroundColor:[cv('--g3'),cv('--g4'),cv('--g2')],borderRadius:4}]},options:opts({plugins:{tooltip:tip(c=>BRL(c.parsed.y)+' · '+pc(A.tot?c.parsed.y/A.tot:0,0))}})});
-  // lista
-  renderWl();
-}
-function renderWl(){
-  const k=S.wl;const sec=document.getElementById('tWl');
-  if(!k){document.getElementById('wlTitle').textContent='Lista de trabalho';document.getElementById('wlHint').textContent='Selecione um diagnóstico acima para listar os contribuintes ou lançamentos.';sec.innerHTML='';document.getElementById('pgWl').innerHTML='';document.getElementById('wlParam').innerHTML='';document.getElementById('wlCount').textContent='';return}
-  const w=WL[k];document.getElementById('wlTitle').textContent=w.t;document.getElementById('wlHint').textContent=w.h;
-  document.getElementById('wlParam').innerHTML=w.p?`<label class="small">${w.p.l} <input type="number" id="wlP" value="${WP[k]}" style="width:110px"></label>`:'';
-  if(w.p)document.getElementById('wlP').onchange=e=>{WP[k]=+e.target.value;rCons()};
-  const data=wlData(k);document.getElementById('wlCount').textContent=f0(data.length)+' registros';
-  let cols;
-  if(w.rows){cols=[{k:'c',h:'Contribuinte',v:i=>DATA.nome[CI[i]],f:i=>nameCell(CI[i])},{k:'m',h:'Módulo',v:i=>MODS[MI[i]][2],f:i=>esc(MODS[MI[i]][2])},{k:'p',h:'Competência',v:i=>COMP[i],f:i=>cLab(COMP[i]),n:1},{k:'q',h:'Vencimento',v:i=>VENC[i],f:i=>cLab(VENC[i])+(EST[i]?'*':''),n:1},{k:'v',h:'Valor do imposto',v:i=>VAL[i],f:i=>BRL(VAL[i]),n:1},{k:'s',h:'Saldo em aberto',v:i=>SAL[i],f:i=>BRL(SAL[i]),n:1},{k:'g',h:'Pago',v:i=>PAGO[i],f:i=>PAGO[i]?BRL(PAGO[i]):'',n:1}];
-    window._wlCsv=()=>csv('lista_'+k+'.csv',LH,data.map(i=>LR(i)));
-    TS.tWl=null;table('tWl',data,cols,{click:i=>ficha(CI[i]),pager:'pgWl',ps:50});return}
-  cols=[{k:'c',h:'Contribuinte',v:c=>DATA.nome[c],f:nameCell},{k:'s',h:'Saldo',v:c=>A.cSal[c],f:c=>BRL(A.cSal[c]),n:1},{k:'n',h:'Lanç.',v:c=>A.cN[c],f:c=>f0(A.cN[c]),n:1},{k:'m',h:'Módulos',v:c=>A.cMC[c],f:c=>A.cMC[c],n:1},
-   {k:'y',h:'Anos c/ débito',v:c=>A.cYc[c],f:c=>A.cYc[c],n:1},{k:'f',h:'Mais antiga',v:c=>A.cFirst[c],f:c=>cLab(A.cFirst[c]),n:1},{k:'a',h:'Idade média',v:c=>cAge(c),f:c=>f1(cAge(c)/12)+' a',n:1},{k:'x',h:'Ação sugerida',v:c=>acao(c)[0],f:c=>tagH(acao(c))}];
-  window._wlCsv=()=>csv('lista_'+k+'.csv',['Codigo','Contribuinte','Documento','SaldoEmAberto','Lancamentos','Modulos','AnosComDebito','CompetenciaMaisAntiga','IdadeMediaAnos','AcaoSugerida','Email','Telefone'],data.map(c=>[DATA.cod[c],DATA.nome[c],fdoc(DATA.doc[c]),A.cSal[c],A.cN[c],A.cMC[c],A.cYc[c],A.cFirst[c]||'',+(cAge(c)/12).toFixed(1),acao(c)[0],DATA.email[c],DATA.tel[c]]));
-  TS.tWl=null;table('tWl',data,cols,{click:ficha,pager:'pgWl',ps:50});
-}
-/* cenários */
-const PRESET={c:[50,30,15,5,1,40,60,.25,[35,25,15,8,2]],b:[70,45,25,10,3,60,60,.35,[50,40,30,20,10]],o:[85,60,40,18,6,75,80,.35,[65,55,45,30,15]]};
-const RATE=[70,45,25,10,3],ADH=[50,40,30,20,10];
-function buildSliders(){
-  const mk1=(id,arr,pref,cl)=>document.getElementById(id).innerHTML=BKN.slice(0,5).map((b,i)=>`<div class="slider"><label>${cl} — ${b}</label><output id="o${pref}${i}"></output><input type="range" id="s${pref}${i}" min="0" max="100" step="1" value="${arr[i]}"></div>`).join('');
-  mk1('sl1',RATE,'R','Recuperação');mk1('sl2',ADH,'A','Adesão ao programa');
-  document.querySelectorAll('#p-cen input').forEach(e=>e.oninput=rCen);
-  document.getElementById('sM1').onchange=rCen;
-}
-function applyPreset(k){const p=PRESET[k];S.cenPreset=k;for(let i=0;i<5;i++){document.getElementById('sR'+i).value=p[0][0]!==undefined?[p[0],p[1],p[2],p[3],p[4]][i]:0;document.getElementById('sA'+i).value=p[8][i]}
-  document.getElementById('sT1').value=p[5];document.getElementById('sE2').value=Math.round(p[7]*100);document.getElementById('sD2').value=p[6]===60?60:p[6];
-  document.querySelectorAll('[data-pr]').forEach(b=>b.classList.toggle('on',b.dataset.pr===k));rCen()}
-let CEN={};
-function rCen(){
-  const g=id=>+document.getElementById(id).value;
-  const rate=[0,1,2,3,4].map(i=>g('sR'+i)/100),adh=[0,1,2,3,4].map(i=>g('sA'+i)/100);
-  const N1=g('sN1'),T1=g('sT1')/100,Mu=g('sMu')/100,Ju=g('sJu')/100,Te=g('sTe')/100,D2=g('sD2')/100;
-  [0,1,2,3,4].forEach(i=>{document.getElementById('oR'+i).textContent=pc(rate[i],0);document.getElementById('oA'+i).textContent=pc(adh[i],0)});
-  document.getElementById('oN1').textContent=N1;document.getElementById('oT1').textContent=pc(T1,0);document.getElementById('oMu').textContent=pc(Mu,0);document.getElementById('oJu').textContent=pc(Ju,1);document.getElementById('oTe').textContent=pc(Te,0);document.getElementById('oD2').textContent=pc(D2,0);
-  const M1=g('sM1');document.getElementById('oM1').textContent=brs(M1);
-  const top=new Uint8Array(nC);for(let k=0;k<Math.min(N1,A.rank.length);k++)top[A.rank[k]]=1;
-  const sb=[0,0,0,0,0],tb=[0,0,0,0,0],eb=[0,0,0,0,0];let inv=0;
-  for(let i=0;i<N;i++)if(A.mask[i]){const b=BK[i];if(b>4){inv+=SAL[i];continue}if(top[CI[i]])tb[b]+=SAL[i];else sb[b]+=SAL[i];eb[b]+=SAL[i]*Math.min(Te,Mu+Ju*AGE[i])}
-  const exp=sb.map((s,i)=>s*rate[i]+tb[i]*T1);const base=sb.map((s,i)=>s+tb[i]);
-  const e1=exp.reduce((a,b)=>a+b,0);const tot=A.tot-inv;
-  document.getElementById('r1').innerHTML=`<div><div class="l">Recuperação esperada</div><div class="v">${brs(e1)}</div></div><div><div class="l">% do saldo</div><div class="v">${tot?pc(e1/tot,1):'—'}</div></div><div><div class="l">Saldo residual</div><div class="v">${brs(tot-e1)}</div></div><div><div class="l">Meta</div><div class="v ${e1>=M1?'up':'dn'}">${e1>=M1?'Atingida':'Faltam '+brs(M1-e1)}</div></div>`;
-  mk('cS1',{type:'bar',data:{labels:BKN.slice(0,5),datasets:[{label:'Saldo',data:base,backgroundColor:cv('--s1'),borderRadius:3},{label:'Recuperação esperada',data:exp,backgroundColor:cv('--g3'),borderRadius:3}]},options:opts({plugins:{legend:{display:true,position:'bottom',labels:{color:cv('--ink-2'),usePointStyle:true}},tooltip:tip(c=>c.dataset.label+': '+BRL(c.parsed.y))}})});
-  // 2
-  const trad=exp.map((x,i)=>base[i]?x*(1+eb[i]/base[i]):0);const prog=base.map((s,i)=>(s+eb[i]*(1-D2))*adh[i]);const renun=eb.map((x,i)=>x*adh[i]*D2);
-  const e2=prog.reduce((a,b)=>a+b,0),rn=renun.reduce((a,b)=>a+b,0),et=trad.reduce((a,b)=>a+b,0),ebT=eb.reduce((a,b)=>a+b,0);
-  document.getElementById('r2').innerHTML=`<div><div class="l">Encargos estimados (carteira)</div><div class="v">${brs(ebT)}</div></div><div><div class="l">Arrecadação com programa</div><div class="v">${brs(e2)}</div></div><div><div class="l">Renúncia de encargos</div><div class="v">${brs(rn)}</div></div><div><div class="l">Cobrança tradicional (com encargos)</div><div class="v">${brs(et)}</div></div><div><div class="l">Programa − tradicional</div><div class="v ${e2-et>=0?'up':'dn'}">${(e2-et>=0?'+':'−')+brs(Math.abs(e2-et))}</div></div>`;
-  mk('cS2',{type:'bar',data:{labels:BKN.slice(0,5),datasets:[{label:'Cobrança tradicional',data:trad,backgroundColor:cv('--g1'),borderRadius:3},{label:'Programa de regularização',data:prog,backgroundColor:cv('--g2'),borderRadius:3}]},options:opts({plugins:{legend:{display:true,position:'bottom',labels:{color:cv('--ink-2'),usePointStyle:true}},tooltip:tip(c=>c.dataset.label+': '+BRL(c.parsed.y))}})});
-  // 3
-  const P3=g('sP3'),B3=g('sB3')/100;document.getElementById('oP3').textContent=P3+' anos';document.getElementById('oB3').textContent=pc(B3,0);
-  let old3=0,cur3=0;const yrOld=new Float64Array(NY),yrCur=new Float64Array(NY);const cs=new Set(),cAll=new Map();
-  for(let i=0;i<N;i++)if(A.mask[i]&&AGE[i]>=0){const y=YI[i];if(AGE[i]>P3*12){old3+=SAL[i];yrOld[y]+=SAL[i];cs.add(CI[i])}else{cur3+=SAL[i];yrCur[y]+=SAL[i];cAll.set(CI[i],1)}}
-  let full3=0;cs.forEach(c=>{if(!cAll.has(c))full3++});
-  document.getElementById('r3').innerHTML=`<div><div class="l">Saldo além do prazo</div><div class="v">${brs(old3)}</div></div><div><div class="l">% do saldo</div><div class="v">${A.tot?pc(old3/A.tot,0):'—'}</div></div><div><div class="l">Saldo a sanear</div><div class="v">${brs(old3*B3)}</div></div><div><div class="l">Saldo exigível após saneamento</div><div class="v">${brs(A.tot-old3*B3)}</div></div><div><div class="l">Contribuintes só com débito antigo</div><div class="v">${f0(full3)}</div></div>`;
-  const ys=[];for(let y=0;y<NY;y++)ys.push(Y0+y);let a1=0,a2=0;const co=[],ce=[];for(let y=0;y<NY;y++){a1+=yrOld[y];a2+=yrCur[y];co.push(a1);ce.push(a2)}
-  mk('cS3',{type:'line',data:{labels:ys,datasets:[{label:'Acumulado além do prazo',data:co,borderColor:cv('--g2'),backgroundColor:cv('--g2'),pointRadius:0,borderWidth:2},{label:'Acumulado dentro do prazo',data:ce,borderColor:cv('--g1'),backgroundColor:cv('--g1'),pointRadius:0,borderWidth:2}]},options:opts({plugins:{legend:{display:true,position:'bottom',labels:{color:cv('--ink-2'),usePointStyle:true}},tooltip:tip(c=>c.dataset.label+': '+BRL(c.parsed.y))}})});
-  // 4
-  const N4=g('sN4'),C4=g('sC4'),R4=g('sQ4')/100;document.getElementById('oN4').textContent=f0(N4);document.getElementById('oC4').textContent=BRL(C4);document.getElementById('oQ4').textContent=pc(R4,0);
-  const R=A.rank;let c4=0;const cov=[],xs=[];let cum=0;for(let k=0;k<R.length;k++){cum+=A.cSal[R[k]];if(k+1===N4)c4=cum;if(k<2000&&(k<100||k%10===0)){xs.push(k+1);cov.push(A.tot?cum/A.tot*100:0)}}
-  if(N4>R.length)c4=A.tot;const nn=Math.min(N4,R.length);const rec4=c4*R4,cost4=nn*C4;
-  document.getElementById('r4').innerHTML=`<div><div class="l">Saldo coberto</div><div class="v">${brs(c4)}</div></div><div><div class="l">% da carteira</div><div class="v">${A.tot?pc(c4/A.tot,0):'—'}</div></div><div><div class="l">Recuperação esperada</div><div class="v">${brs(rec4)}</div></div><div><div class="l">Custo estimado</div><div class="v">${brs(cost4)}</div></div><div><div class="l">Resultado líquido</div><div class="v ${rec4-cost4>=0?'up':'dn'}">${brs(rec4-cost4)}</div></div><div><div class="l">Retorno por R$ 1 gasto</div><div class="v">${cost4?f1(rec4/cost4):'—'}</div></div>`;
-  mk('cS4',{type:'line',data:{labels:xs,datasets:[{label:'% do saldo coberto',data:cov,borderColor:cv('--g1'),backgroundColor:cv('--g1')+'22',fill:true,pointRadius:0,borderWidth:2}]},options:opts({scales:{x:{ticks:{maxTicksLimit:10}},y:{max:100,ticks:{callback:v=>v+'%'}}},plugins:{tooltip:tip(c=>f1(c.parsed.y)+'% do saldo com '+f0(xs[c.dataIndex])+' contribuintes')}})});
-  CEN={rate,adh,N1,T1,Mu,Ju,Te,D2,e1,e2,rn,base,exp,prog,P3,B3,old3,N4,C4,R4,c4,rec4,cost4,M1,tot:A.tot};
 }
 /* contribuintes */
 function rCtb(){
@@ -715,24 +538,11 @@ document.getElementById('tN').onchange=e=>{S.top.n=+e.target.value;rTop()};
 document.getElementById('tCsv').onclick=()=>{const L=topList();csv('top_contribuintes.csv',['Posicao','Codigo','Contribuinte','Documento','SaldoEmAberto','PercTotal','Lancamentos','Modulos','CompetenciaMaisAntiga','IdadeMediaAnos','AcaoSugerida','Email','Telefone'],L.map((c,i)=>[i+1,DATA.cod[c],DATA.nome[c],fdoc(DATA.doc[c]),A.cSal[c],+(A.cSal[c]/A.tot*100).toFixed(2),A.cN[c],A.cMC[c],A.cFirst[c]||'',+(cAge(c)/12).toFixed(1),acao(c)[0],DATA.email[c],DATA.tel[c]]))};
 document.getElementById('mCsv').onclick=()=>csv('modulos.csv',['Codigo','Modulo','Familia','SaldoEmAberto','Lancamentos','Contribuintes','TicketMedio','IdadeMediaAnos','PercMais5Anos'],window._modRows.map(i=>[MODS[i][0],MODS[i][1],FAM[MODS[i][3]],A.byMod[i].sal,A.byMod[i].n,A.byMod[i].c,+(A.byMod[i].sal/A.byMod[i].n).toFixed(2),A.byMod[i].sal?+(A.byMod[i].ageW/A.byMod[i].sal/12).toFixed(1):'',A.byMod[i].sal?+(A.byMod[i].old/A.byMod[i].sal*100).toFixed(1):'']));
 document.getElementById('yCsv').onclick=()=>csv('saldo_por_ano.csv',['Ano','SaldoEmAberto','Lancamentos','Contribuintes'],window._yRows.map(i=>[i<NY?Y0+i:'inválida',A.byYear[i].sal,A.byYear[i].n,A.byYear[i].c]));
-document.getElementById('wlCsv').onclick=()=>window._wlCsv&&window._wlCsv();
-document.getElementById('cPres').onchange=()=>rCons();
 document.getElementById('cCsv').onclick=()=>csv('contribuintes_filtrados.csv',['Codigo','Contribuinte','Documento','SaldoEmAberto','Lancamentos','Modulos','AnosComDebito','CompetenciaMaisAntiga','IdadeMediaAnos','AcaoSugerida','Email','Telefone'],Array.from(A.rank).map(c=>[DATA.cod[c],DATA.nome[c],fdoc(DATA.doc[c]),A.cSal[c],A.cN[c],A.cMC[c],A.cYc[c],A.cFirst[c]||'',+(cAge(c)/12).toFixed(1),acao(c)[0],DATA.email[c],DATA.tel[c]]));
 document.getElementById('lCsv').onclick=()=>{const r=[];for(let i=0;i<N;i++)if(A.mask[i])r.push(LR(i));csv('lancamentos_filtrados.csv',LH,r)};
-document.getElementById('cenCsv').onclick=()=>{const c=CEN;const r=[['Saldo base (filtro atual)',c.tot],['Cenário 1 — recuperação esperada',c.e1],['Cenário 1 — contribuintes de cobrança direta',c.N1],['Cenário 1 — taxa cobrança direta',c.T1],['Cenário 1 — meta',c.M1]];
-  BKN.slice(0,5).forEach((b,i)=>r.push([`Cenário 1 — taxa ${b}`,c.rate[i]],[`Cenário 1 — saldo ${b}`,c.base[i]],[`Cenário 1 — recuperação ${b}`,c.exp[i]]));
-  r.push(['Cenário 2 — multa estimada',c.Mu],['Cenário 2 — juros ao mês',c.Ju],['Cenário 2 — teto de encargos',c.Te],['Cenário 2 — desconto',c.D2],['Cenário 2 — arrecadação com programa',c.e2],['Cenário 2 — renúncia',c.rn]);
-  BKN.slice(0,5).forEach((b,i)=>r.push([`Cenário 2 — adesão ${b}`,c.adh[i]],[`Cenário 2 — arrecadação ${b}`,c.prog[i]]));
-  r.push(['Cenário 3 — prazo prescricional (anos)',c.P3],['Cenário 3 — saldo além do prazo',c.old3],['Cenário 3 — % baixado',c.B3],['Cenário 4 — contribuintes trabalhados',c.N4],['Cenário 4 — saldo coberto',c.c4],['Cenário 4 — recuperação esperada',c.rec4],['Cenário 4 — custo',c.cost4],['Cenário 4 — resultado líquido',c.rec4-c.cost4]);
-  csv('cenarios.csv',['Indicador','Valor'],r)};
-document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>applyPreset(b.dataset.pr));
 document.getElementById('footInfo').textContent=`${f0(N)} lançamentos · ${f0(nC)} contribuintes · competências de ${cLab(MINC)} a ${cLab(MAXC)}. Data-base: 01/12/2026`;
-buildModDD();buildAgeDD();buildSliders();
-// presets: corrige aplicação
-function applyPreset(k){const p=PRESET[k];S.cenPreset=k;for(let i=0;i<5;i++){document.getElementById('sR'+i).value=p[i];document.getElementById('sA'+i).value=p[8][i]}
-  document.getElementById('sT1').value=p[5];document.getElementById('sD2').value=p[6];
-  document.querySelectorAll('[data-pr]').forEach(b=>b.classList.toggle('on',b.dataset.pr===k));rCen()}
-render();applyPreset('b');
+buildModDD();buildAgeDD();
+render();
 </script>
 </body>
 </html>
